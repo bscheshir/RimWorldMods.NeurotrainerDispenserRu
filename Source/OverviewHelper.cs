@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using HarmonyLib;
 using RimWorld;
@@ -57,5 +59,23 @@ namespace NeurotrainerDispenserRu
             RenderTexture portrait = PortraitsCache.Get(pawn, new Vector2(rect.width, rect.height), Rot4.South, default(Vector3), 1f, true, true, true, true, null, null, false, null);
             GUI.DrawTexture(rect, portrait);
         }
+
+        public static void SortPawnsByColonistBar(List<Pawn> pawns)
+        {
+            if (pawns == null || pawns.Count <= 1 || Find.ColonistBar == null)
+            {
+                return;
+            }
+            List<ColonistBar.Entry> entries = Find.ColonistBar.Entries;
+            pawns.Sort((a, b) =>
+            {
+                int idxA = entries.FindIndex(e => e.pawn == a);
+                int idxB = entries.FindIndex(e => e.pawn == b);
+                if (idxA < 0) idxA = int.MaxValue;
+                if (idxB < 0) idxB = int.MaxValue;
+                return idxA.CompareTo(idxB);
+            });
+        }
     }
 }
+
