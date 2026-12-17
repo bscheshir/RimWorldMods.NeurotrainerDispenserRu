@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+	<!-- gizmos -->
+	<TD_OpenOverview>Тренеры...</TD_OpenOverview>
+	<TD_OpenOverviewDesc>Открыть обзор: навыки и пси-способности каждого поселенца в сравнении с хранящимися тренерами. Нажмите на доступный тренер, чтобы отправить поселенца его использовать. Вкладка «Импланты» показывает уровни имплантов каждого колониста и бонусы каждого уровня.</TD_OpenOverviewDesc>
+	<TD_AutoSkills>Авто: нейротренеры навыков</TD_AutoSkills>
+	<TD_AutoSkillsDesc>Если включено, каждый хранящийся нейротренер навыка используется поселенцем с самым низким уровнем этого навыка (при равенстве — с наименьшим опытом на текущем уровне). Поселенцы, неспособные к этому навыку, достигшие 20-го уровня или снятые с авто-режима в обзоре, пропускаются. Колонист пойдёт использовать тренер при следующем выборе задачи.</TD_AutoSkillsDesc>
+	<TD_AutoPsycasts>Авто: психотренеры</TD_AutoPsycasts>
+	<TD_AutoPsycastsDesc>Если включено, каждый хранящийся психотренер используется псиоником, который ещё не знает эту способность и имеет достаточный уровень пси-связи; первым идёт тот, кто знает меньше всего пси-способностей.</TD_AutoPsycastsDesc>
+	<TD_AutoPsycastsDescVpe>Если включено, каждый хранящийся психотренер используется псиоником, который ещё не знает эту способность и может её изучить, среди тех, у кого уже открыта нужная ветка; первым идёт тот, кто знает меньше всего способностей в этой ветке.\n\nПсихотренер открывает свою ветку бесплатно, поэтому при выключенной настройке «Психотренеры могут открывать новые ветки» поселенцы без этой ветки не выбираются.</TD_AutoPsycastsDescVpe>
+	<TD_AutoNewPaths>Психотренеры могут открывать новые ветки</TD_AutoNewPaths>
+	<TD_AutoNewPathsDesc>Разрешить авто-режиму выдавать психотренер псионику, у которого ещё не открыта соответствующая ветка. Использование психотренера откроет ветку бесплатно (Vanilla Psycasts Expanded).</TD_AutoNewPathsDesc>
+
+	<!-- float menu, messages, report -->
+	<TD_FloatOpen>Выбрать тренер для {0}...</TD_FloatOpen>
+	<TD_FloatUse>Использовать: {0}</TD_FloatUse>
+	<TD_CannotUse>{0} не может использовать {1}: {2}</TD_CannotUse>
+	<TD_UsingReport>использует {0}.</TD_UsingReport>
+
+	<!-- inspect -->
+	<TD_InspectStored>Хранится: {0} нейротренеров, {1} психотренеров, {2} нейроформеров</TD_InspectStored>
+	<TD_InspectImplants>{0} имплантов</TD_InspectImplants>
+	<TD_InspectSerums>{0} сывороток</TD_InspectSerums>
+	<TD_InspectOther>{0} прочего</TD_InspectOther>
+	<TD_InspectAuto>Авто: {0}</TD_InspectAuto>
+	<TD_InspectAutoNone>нечего распределять</TD_InspectAutoNone>
+
+	<!-- window -->
+	<TD_NoPowerWarning>Нет электричества: использование невозможно.</TD_NoPowerWarning>
+	<TD_TabSkills>Навыки ({0})</TD_TabSkills>
+	<TD_TabPsycasts>Пси-способности ({0})</TD_TabPsycasts>
+	<TD_TabImplants>Импланты ({0})</TD_TabImplants>
+	<TD_TabStored>Хранится ({0})</TD_TabStored>
+	<TD_AutoCol>Авто</TD_AutoCol>
+	<TD_AutoIncludeTip>Включено: авто-режим может выбрать {0}. Снимите галочку, чтобы исключить из авто-режима (вы всё ещё сможете назначить вручную).</TD_AutoIncludeTip>
+	<TD_SkillsHint>x2 под навыком = тренеров на складе. Зелёная ячейка = следующий в очереди (наименьший уровень). Нажмите на ячейку, чтобы применить.</TD_SkillsHint>
+	<TD_SkillHeaderTip>Хранится: {0}\nСледующий в очереди (наименьший уровень): {1}</TD_SkillHeaderTip>
+	<TD_Passion>Интерес: {0}</TD_Passion>
+	<TD_SkillAutoTarget>Самый низкий уровень в этом навыке: следующий в очереди на тренер.</TD_SkillAutoTarget>
+	<TD_ClickToUse>Нажмите, чтобы использовать {0}.</TD_ClickToUse>
+	<TD_CannotUseShort>Сейчас невозможно использовать: {0}</TD_CannotUseShort>
+	<TD_Nobody>никто</TD_Nobody>
+	<TD_NoPsylink>нет пси-связи</TD_NoPsylink>
+	<TD_PsySummary>пси-связь {0}, пси-способностей: {1}</TD_PsySummary>
+	<TD_PsySummaryVpe>уровень {0}, очков: {1}, пси-способностей: {2}</TD_PsySummaryVpe>
+	<TD_UseNeuroformer>Использовать нейроформер (хранится: {0})</TD_UseNeuroformer>
+	<TD_NoNeuroformers>Нет нейроформеров</TD_NoNeuroformers>
+	<TD_FilterAll>Все</TD_FilterAll>
+	<TD_FilterMissing>Неизученные</TD_FilterMissing>
+	<TD_FilterStored>На складе</TD_FilterStored>
+	<TD_OtherPsycasts>Прочие пси-способности</TD_OtherPsycasts>
+	<TD_PsycastLevel>Пси-способности {0}-го уровня</TD_PsycastLevel>
+	<TD_LevelShort>Ур. {0}</TD_LevelShort>
+	<TD_NothingToShow>Нет элементов для выбранного фильтра.</TD_NothingToShow>
+	<TD_PathUnlocked>открыта</TD_PathUnlocked>
+	<TD_PathNotUnlocked>не открыта (доступна)</TD_PathNotUnlocked>
+	<TD_PathLocked>заблокирована: {0}</TD_PathLocked>
+	<TD_PawnKnows>{0} знает эту способность.</TD_PawnKnows>
+	<TD_PawnMissing>{0} не знает эту способность.</TD_PawnMissing>
+	<TD_KnownBy>Знают: {0}</TD_KnownBy>
+	<TD_StoredCount>На складе: {0}</TD_StoredCount>
+	<TD_Empty>Пусто. Носильщики приносят сюда нейротренеры навыков, психотренеры, нейроформеры, а также самоприменяемые импланты и сыворотки.</TD_Empty>
+	<TD_NextAuto>авто: {0}</TD_NextAuto>
+	<TD_UseBy>Использовать...</TD_UseBy>
+	<TD_DropOne>Выбросить 1 шт.</TD_DropOne>
+	<TD_ImplantsStoredOnly>Только на складе</TD_ImplantsStoredOnly>
+	<TD_ImplantsHint>2/3 = уровень 2 из 3, галочка = установлено. Нажмите на иконку сверху, чтобы увидеть бонусы каждого уровня. Зелёная ячейка = можно установить со склада: нажмите для применения.</TD_ImplantsHint>
+	<TD_NoImplants>В этой сборке игры нет имплантов, поддерживаемых раздатчиком.</TD_NoImplants>
+	<TD_NoImplantsStored>Импланты отсутствуют на складе.</TD_NoImplantsStored>
+	<TD_ImplantPerSerum>за сыворотку</TD_ImplantPerSerum>
+	<TD_ImplantNoEffects>Бонусы к характеристикам не указаны; смотрите описание.</TD_ImplantNoEffects>
+	<TD_ImplantMax>Максимальный уровень: {0}</TD_ImplantMax>
+	<TD_ImplantNoMax>Без ограничения уровня</TD_ImplantNoMax>
+	<TD_ImplantNoLevels>Без уровней: установлено или нет</TD_ImplantNoLevels>
+	<TD_ImplantDeathrest>Уровень = вместимость торпора (здания торпора, к которым может подключиться носитель гена); могут использовать только поселенцы с геном торпора</TD_ImplantDeathrest>
+	<TD_ImplantLevel>Уровень {0}</TD_ImplantLevel>
+	<TD_ImplantEffects>Эффекты</TD_ImplantEffects>
+	<TD_ImplantPawnLevel>{0}: уровень {1}</TD_ImplantPawnLevel>
+	<TD_ImplantPawnNone>{0}: не установлено</TD_ImplantPawnNone>
+	<TD_ImplantCantHave>{0} не может установить (нет гена торпора).</TD_ImplantCantHave>
+	<TD_ImplantNow>Сейчас:</TD_ImplantNow>
+	<TD_ImplantNext>Следующий уровень даёт:</TD_ImplantNext>
+	<TD_ImplantFirst>Установка даёт:</TD_ImplantFirst>
+	<TD_ImplantMaxed>Уже достигнут максимальный уровень.</TD_ImplantMaxed>
+	<TD_ImplantClickHeader>Нажмите, чтобы увидеть все уровни и носителей.</TD_ImplantClickHeader>
+	<TD_ImplantWho>Поселенцы: {0}</TD_ImplantWho>
+	<TD_ImplantAtLevel>Вместимость {0}: {1}</TD_ImplantAtLevel>
+	<TD_ImplantWithout>Без импланта: {0}</TD_ImplantWithout>
+	<TD_KindSkill>нейротренер навыка</TD_KindSkill>
+	<TD_KindPsycast>психотренер</TD_KindPsycast>
+	<TD_KindNeuroformer>нейроформер</TD_KindNeuroformer>
+	<TD_KindImplant>имплант</TD_KindImplant>
+	<TD_KindSerum>сыворотка</TD_KindSerum>
+	<TD_KindOther>прочее</TD_KindOther>
+
+</LanguageData>
+

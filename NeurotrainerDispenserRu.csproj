@@ -1,0 +1,71 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<OutputType>Library</OutputType>
+		<LangVersion>latest</LangVersion>
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<DebugType>none</DebugType>
+		<DebugSymbols>false</DebugSymbols>
+		<GenerateDependencyFile>false</GenerateDependencyFile>
+		<OutputPath>$(ModFolder)\1.7\Assemblies\</OutputPath>
+		<DefineConstants>RW_1_7</DefineConstants>
+	</PropertyGroup>
+
+	<Target Name="DisableEmptyAssembly" BeforeTargets="PrepareForBuild;CoreCompile;CopyFilesToOutputDirectory">
+		<PropertyGroup Condition="'@(Compile)' == ''">
+			<ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+			<CopyBuildOutputToOutputDirectory>false</CopyBuildOutputToOutputDirectory>
+			<CopyOutputSymbolsToOutputDirectory>false</CopyOutputSymbolsToOutputDirectory>
+			<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+			<GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+			<OutputPath>obj\bin\$(TargetFramework)\</OutputPath>
+			<OutDir>obj\bin\$(TargetFramework)\</OutDir>
+		</PropertyGroup>
+	</Target>
+
+	<ItemGroup>
+		<Reference Include="Assembly-CSharp">
+			<HintPath>$(ReferencesFolder)\1.7\Assembly-CSharp.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="0Harmony">
+			<HintPath>$(ReferencesFolder)\1.7\0Harmony.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="Waylith.UnityCompat">
+			<HintPath>$(ReferencesFolder)\1.7\Waylith.UnityCompat.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="UnityStubs">
+			<HintPath>$(ReferencesFolder)\1.7\UnityStubs.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+	</ItemGroup>
+
+	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
+		<ItemGroup>
+			<AboutFiles Include="About\**\*.*" />
+		</ItemGroup>
+		<Copy SourceFiles="@(AboutFiles)" DestinationFiles="@(AboutFiles->'$(ModFolder)\About\%(RecursiveDir)%(Filename)%(Extension)')" />
+
+		<ItemGroup>
+			<LanguageFiles Include="Languages\**\*.*" />
+		</ItemGroup>
+		<Copy SourceFiles="@(LanguageFiles)" DestinationFiles="@(LanguageFiles->'$(ModFolder)\Languages\%(RecursiveDir)%(Filename)%(Extension)')" />
+
+		<ItemGroup>
+			<DefFiles Include="Defs\**\*.*" />
+		</ItemGroup>
+		<Copy SourceFiles="@(DefFiles)" DestinationFiles="@(DefFiles->'$(ModFolder)\Defs\%(RecursiveDir)%(Filename)%(Extension)')" />
+
+		<ItemGroup>
+			<PatchFiles Include="Patches\**\*.*" />
+		</ItemGroup>
+		<Copy SourceFiles="@(PatchFiles)" DestinationFiles="@(PatchFiles->'$(ModFolder)\Patches\%(RecursiveDir)%(Filename)%(Extension)')" />
+
+		<ItemGroup>
+			<TextureFiles Include="Textures\**\*.*" />
+		</ItemGroup>
+		<Copy SourceFiles="@(TextureFiles)" DestinationFiles="@(TextureFiles->'$(ModFolder)\Textures\%(RecursiveDir)%(Filename)%(Extension)')" />
+	</Target>
+</Project>

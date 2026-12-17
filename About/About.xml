@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+	<name>Neurotrainer Dispenser [RU]</name>
+	<author>BSCheshir</author>
+	<packageId>BSCheshir.NeurotrainerDispenserRu</packageId>
+	<supportedVersions>
+		<li>1.7</li>
+	</supportedVersions>
+	<modDependencies>
+		<li>
+			<packageId>voidengineer.trainerdispenser</packageId>
+			<displayName>Neurotrainer Dispenser</displayName>
+			<steamWorkshopUrl>steam://url/CommunityFilePage/3828140453</steamWorkshopUrl>
+		</li>
+	</modDependencies>
+	<loadAfter>
+		<li>Ludeon.RimWorld</li>
+		<li>Ludeon.RimWorld.Royalty</li>
+		<li>Ludeon.RimWorld.Biotech</li>
+		<li>VanillaExpanded.VPsycastsE</li>
+		<li>voidengineer.trainerdispenser</li>
+	</loadAfter>
+	<description>
+		<![CDATA[
+Перевод мода «Neurotrainer Dispenser» от автора VoidEngineer.
+
+Добавляет шкаф-раздатчик нейротренеров, психотренеров, нейроформеров пси-связи, а также самоприменяемых имплантов и сывороток. Позволяет просматривать навыки, пси-способности и импланты всех поселенцев в едином меню и автоматически распределять тренеры между колонистами.
+
+-----------------------------------------
+Source Code / Исходный код:
+https://github.com/bscheshir/RimWorldMods.NeurotrainerDispenserRu
+-----------------------------------------
+
+]]>
+	</description>
+</ModMetaData>
