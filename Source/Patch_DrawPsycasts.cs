@@ -87,12 +87,13 @@ namespace NeurotrainerDispenserRu
             OverviewHelper.DrawPawnLabel(new Rect(rect.x + 30f, rect.y, 276f, 26f), p, p.LabelShortCap + " - " + summary);
 
             var trainersType = AccessTools.TypeByName("TrainerDispenser.Trainers");
-            var infoMethod = AccessTools.Method(trainersType, "Info", new[] { typeof(Thing) });
+            var infoMethod = trainersType?.GetMethods(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static)
+                .FirstOrDefault(m => m.Name == "Info" && m.GetParameters().Length == 1 && m.GetParameters()[0].ParameterType == typeof(Thing));
             var kindField = AccessTools.Field(AccessTools.TypeByName("TrainerDispenser.TrainerInfo"), "kind");
             var stored = (IReadOnlyList<Thing>)OverviewHelper.StoredProp.GetValue(dispenser);
 
             List<Thing> neuroformers = stored
-                .Where(t => (int)kindField.GetValue(infoMethod.Invoke(null, new object[] { t })) == 2)
+                .Where(t => kindField?.GetValue(infoMethod?.Invoke(null, new object[] { t }))?.ToString() == "Neuroformer")
                 .ToList();
 
             Rect buttonRect = new Rect(rect.x + 310f, rect.y - 2f, 230f, 28f);

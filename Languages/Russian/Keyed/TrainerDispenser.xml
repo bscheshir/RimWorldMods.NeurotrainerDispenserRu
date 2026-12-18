@@ -44,7 +44,7 @@
 	<TD_NoPsylink>нет пси-связи</TD_NoPsylink>
 	<TD_PsySummary>пси-связь {0}, пси-способностей: {1}</TD_PsySummary>
 	<TD_PsySummaryVpe>уровень {0}, очков: {1}, пси-способностей: {2}</TD_PsySummaryVpe>
-	<TD_UseNeuroformer>Использовать нейроформер (хранится: {0})</TD_UseNeuroformer>
+	<TD_UseNeuroformer>Нейроформер ({0} шт.)</TD_UseNeuroformer>
 	<TD_NoNeuroformers>Нет нейроформеров</TD_NoNeuroformers>
 	<TD_FilterAll>Все</TD_FilterAll>
 	<TD_FilterMissing>Неизученные</TD_FilterMissing>
@@ -95,4 +95,3 @@
 	<TD_KindOther>прочее</TD_KindOther>
 
 </LanguageData>
-
