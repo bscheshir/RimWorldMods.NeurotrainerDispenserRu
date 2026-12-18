@@ -22,12 +22,34 @@
 	</loadAfter>
 	<description>
 		<![CDATA[
-Перевод мода «Neurotrainer Dispenser» от автора VoidEngineer.
+UI/QoL overhaul for "Neurotrainer Dispenser" by VoidEngineer.
 
-Добавляет шкаф-раздатчик нейротренеров, психотренеров, нейроформеров пси-связи, а также самоприменяемых имплантов и сывороток. Позволяет просматривать навыки, пси-способности и импланты всех поселенцев в едином меню и автоматически распределять тренеры между колонистами.
+Features:
+- Colonist portraits displayed next to names across all tabs (Skills, Psycasts, Implants) and in the "Use by..." float menu.
+- Colonist list sorted to match the top colonist bar order, with colony slave names highlighted in yellow.
+- Manual scheduling queue (left-click to enqueue, right-click to dequeue) with orange cell highlighting, queue order (#N), and use count (xN) indicators, saved per dispenser in save data and prioritized before auto-mode.
+- Automatic blocking of skills with negative aptitude genes ("Awful" and "Poor") from auto-distribution and normal queueing (marked in red, force-queueable with Ctrl + Left-click).
+- Separate auto-mode whitelists for Skills and Psycasts tabs, with all newly joined, born, or enslaved pawns disabled by default to prevent accidental trainer usage.
+- Click-and-drag checkbox painting across colonist rows.
+- Full Russian localization for the dispenser, jobs, and overview window.
 
+-----------------------------------------
+Русский перевод и расширение функционала мода «Neurotrainer Dispenser» от автора VoidEngineer.
 
-Дополнительно: в таблицы добавлены портреты колонистов, а сортировка таблиц - согластно верхнему списку, как в ванильных интерфейсах.
+Возможности:
+- Полный перевод интерфейса, заданий и описания постройки на русский язык.
+- Портреты поселенцев слева от имён во всех вкладках («Навыки», «Пси-способности», «Импланты») и в выпадающем меню «Использовать...».
+- Сортировка списка поселенцев в соответствии с верхней панелью колонистов и выделение имён рабов колонии жёлтым цветом.
+- Ручная очередь планирования (ЛКМ — добавить в очередь, ПКМ — убрать из очереди) с оранжевой подсветкой, номером позиции (#N) и счётчиком использований (xN); сохраняется в сейве для каждого раздатчика и выполняется приоритетнее авто-режима.
+- Автоматическая блокировка навыков с отрицательными генами способностей («Ужасно» и «Плохо») для авто-раздачи и обычной очереди (выделяются красным цветом, принудительная постановка в очередь через Ctrl + ЛКМ).
+- Раздельные белые списки авто-режима для вкладок «Навыки» и «Пси-способности»; у всех новых поселенцев (рождённых, порабощённых, прибывших) галочка «Авто» по умолчанию выключена во избежание неконтролируемого расхода.
+- «Покраска» галочек автоматики при протаскивании зажатой левой кнопки мыши по строкам.
+
+-----------------------------------------
+Supported Languages / Встроенные языки:
+- [EN] English
+- [RU] Russian / Русский
+
 -----------------------------------------
 Source Code / Исходный код:
 https://github.com/bscheshir/RimWorldMods.NeurotrainerDispenserRu
