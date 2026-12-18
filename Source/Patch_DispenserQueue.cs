@@ -27,10 +27,13 @@ namespace NeurotrainerDispenserRu
 
             HashSet<Pawn> includedSkills = AutoIncludeStore.GetIncludedSkills(dispenser);
             HashSet<Pawn> includedPsy = AutoIncludeStore.GetIncludedPsy(dispenser);
-            bool hasSplitWhiteLists = includedSkills.Count > 0 || includedPsy.Count > 0;
+            bool hasSplitWhiteLists = true;
             Scribe_Values.Look(ref hasSplitWhiteLists, "tdruHasSplitWhiteLists", false);
             Scribe_Collections.Look(ref includedSkills, "tdruIncludedSkillPawns", LookMode.Reference);
             Scribe_Collections.Look(ref includedPsy, "tdruIncludedPsyPawns", LookMode.Reference);
+
+            AutoIncludeStore.SetIncludedSkills(dispenser, includedSkills);
+            AutoIncludeStore.SetIncludedPsy(dispenser, includedPsy);
 
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {

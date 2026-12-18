@@ -25,6 +25,22 @@ namespace NeurotrainerDispenserRu
             return GetOrCreate(IncludedPsyByDispenser, dispenser);
         }
 
+        public static void SetIncludedSkills(Thing dispenser, HashSet<Pawn> set)
+        {
+            if (dispenser != null)
+            {
+                IncludedSkillsByDispenser[dispenser.thingIDNumber] = set ?? new HashSet<Pawn>();
+            }
+        }
+
+        public static void SetIncludedPsy(Thing dispenser, HashSet<Pawn> set)
+        {
+            if (dispenser != null)
+            {
+                IncludedPsyByDispenser[dispenser.thingIDNumber] = set ?? new HashSet<Pawn>();
+            }
+        }
+
         private static HashSet<Pawn> GetOrCreate(Dictionary<int, HashSet<Pawn>> map, Thing dispenser)
         {
             if (dispenser == null)
