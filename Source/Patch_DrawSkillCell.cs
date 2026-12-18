@@ -9,6 +9,7 @@ namespace NeurotrainerDispenserRu
 {
     internal static class Patch_DrawSkillCell
     {
+        private static readonly Color BlockedGeneColor = new Color(0.85f, 0.2f, 0.2f, 0.35f);
         private static readonly Color QueueHighlightColor = new Color(0.95f, 0.55f, 0.15f, 0.38f);
         private static readonly Color AutoTargetColor = new Color(0.3f, 0.75f, 0.35f, 0.28f);
 
@@ -17,14 +18,22 @@ namespace NeurotrainerDispenserRu
             SkillRecord rec = p.skills.GetSkill(skill);
             bool hasStock = skillStock.TryGetValue(skill, out List<Thing> items) && items.Count > 0;
             int totalStockCount = hasStock ? items.Sum(t => t.stackCount) : 0;
-            bool isAutoTarget = hasStock && skillTarget.TryGetValue(skill, out Pawn targetPawn) && targetPawn == p;
+
+            Gene blockingGene = SkillGeneHelper.GetBlockingGene(p, skill, out int aptitudeOffset);
+            bool blockedByGene = blockingGene != null;
+            bool isAutoTarget = !blockedByGene && hasStock && skillTarget.TryGetValue(skill, out Pawn targetPawn) && targetPawn == p;
 
             ManualQueueManager.GetCellQueueStats(dispenser, p, skill, null, out int queuePos, out int queueCount);
 
-            if (isAutoTarget)
+            if (blockedByGene)
+            {
+                Widgets.DrawBoxSolid(cell.ContractedBy(1f), BlockedGeneColor);
+            }
+            else if (isAutoTarget)
             {
                 Widgets.DrawBoxSolid(cell.ContractedBy(1f), AutoTargetColor);
             }
+
             if (queueCount > 0)
             {
                 Widgets.DrawBoxSolid(cell.ContractedBy(1f), QueueHighlightColor);
@@ -81,7 +90,8 @@ namespace NeurotrainerDispenserRu
                 }
                 if (Widgets.ButtonInvisible(cell, false))
                 {
-                    if (ManualQueueManager.EnqueueSkill(dispenser, p, skill, totalStockCount))
+                    bool ctrlHeld = Event.current.control || Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl);
+                    if ((!blockedByGene || ctrlHeld) && ManualQueueManager.EnqueueSkill(dispenser, p, skill, totalStockCount, ctrlHeld))
                     {
                         SoundDefOf.Tick_High.PlayOneShotOnCamera(null);
                     }
@@ -99,7 +109,11 @@ namespace NeurotrainerDispenserRu
                 {
                     text += "\n" + "TD_Passion".Translate((rec.passion == Passion.Major) ? "PassionMajor".Translate() : "PassionMinor".Translate());
                 }
-                if (isAutoTarget)
+                if (blockedByGene)
+                {
+                    text += "\n\n" + "TDRU_BlockedByGene".Translate(blockingGene.LabelCap, aptitudeOffset).Colorize(ColorLibrary.RedReadable);
+                }
+                else if (isAutoTarget)
                 {
                     text += "\n\n" + "TD_SkillAutoTarget".Translate();
                 }
@@ -113,7 +127,7 @@ namespace NeurotrainerDispenserRu
                 }
                 if (hasStock || queueCount > 0)
                 {
-                    text += "\n" + "TDRU_QueueHint".Translate();
+                    text += "\n" + (blockedByGene ? "TDRU_ForceQueueGeneHint".Translate() : "TDRU_QueueHint".Translate());
                 }
                 return text;
             }, Gen.HashCombineInt(p.thingIDNumber, skill.shortHash));

@@ -6,5 +6,7 @@
 	<TDRU_QueueNoStock>Not enough free trainers in stock for queue.</TDRU_QueueNoStock>
 	<TDRU_QueueMaxed>Already at maximum level or queued up to cap.</TDRU_QueueMaxed>
 	<TDRU_InspectQueue>Manual queue: {0} ({1})</TDRU_InspectQueue>
+	<TDRU_BlockedByGene>Blocked from auto-use by gene: {0} ({1})</TDRU_BlockedByGene>
+	<TDRU_ForceQueueGeneHint>Hold Ctrl + Left-click to force-add to queue anyway (Right-click to remove).</TDRU_ForceQueueGeneHint>
 
 </LanguageData>

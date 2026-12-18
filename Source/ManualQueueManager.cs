@@ -88,10 +88,10 @@ namespace NeurotrainerDispenserRu
             }
         }
 
-        public static bool EnqueueSkill(object dispenserObj, Pawn pawn, SkillDef skill, int knownStockCount = -1)
+        public static bool EnqueueSkill(object dispenserObj, Pawn pawn, SkillDef skill, int knownStockCount = -1, bool forceIgnoreGene = false)
         {
             var dispenser = dispenserObj as Thing;
-            if (dispenser == null || pawn == null || skill == null)
+            if (dispenser == null || pawn == null || skill == null || (!forceIgnoreGene && SkillGeneHelper.IsSkillBlockedByGene(pawn, skill)))
             {
                 return false;
             }

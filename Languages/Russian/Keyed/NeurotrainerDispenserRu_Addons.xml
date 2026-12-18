@@ -6,5 +6,7 @@
 	<TDRU_QueueNoStock>На складе недостаточно свободных тренеров для очереди.</TDRU_QueueNoStock>
 	<TDRU_QueueMaxed>Уже достигнут предел или запланировано до максимума.</TDRU_QueueMaxed>
 	<TDRU_InspectQueue>Ручная очередь: {0} ({1})</TDRU_InspectQueue>
+	<TDRU_BlockedByGene>Исключено из авто-раздачи геном: {0} ({1})</TDRU_BlockedByGene>
+	<TDRU_ForceQueueGeneHint>Удерживайте Ctrl и нажмите ЛКМ, чтобы всё равно поставить в очередь (ПКМ — убрать).</TDRU_ForceQueueGeneHint>
 
 </LanguageData>
