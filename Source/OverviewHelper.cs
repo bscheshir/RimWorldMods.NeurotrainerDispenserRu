@@ -60,6 +60,17 @@ namespace NeurotrainerDispenserRu
             GUI.DrawTexture(rect, portrait);
         }
 
+        public static void DrawPawnLabel(Rect rect, Pawn pawn, string text)
+        {
+            Color prevColor = GUI.color;
+            if (pawn != null && pawn.IsSlaveOfColony)
+            {
+                GUI.color = PawnNameColorUtility.PawnNameColorOf(pawn);
+            }
+            Widgets.Label(rect, text);
+            GUI.color = prevColor;
+        }
+
         public static void SortPawnsByColonistBar(List<Pawn> pawns)
         {
             if (pawns == null || pawns.Count <= 1 || Find.ColonistBar == null)
@@ -78,4 +89,3 @@ namespace NeurotrainerDispenserRu
         }
     }
 }
-

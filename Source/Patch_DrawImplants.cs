@@ -78,7 +78,7 @@ namespace NeurotrainerDispenserRu
 
                 Rect labelRect = new Rect(nameClickRect.x + OverviewHelper.PortraitOffset, rowRect.y, nameClickRect.width - OverviewHelper.PortraitOffset, rowHeight);
                 Text.Anchor = TextAnchor.MiddleLeft;
-                Widgets.Label(labelRect, pawn.LabelShortCap);
+                OverviewHelper.DrawPawnLabel(labelRect, pawn, pawn.LabelShortCap);
                 Text.Anchor = TextAnchor.UpperLeft;
 
                 if (Widgets.ButtonInvisible(nameClickRect, true))

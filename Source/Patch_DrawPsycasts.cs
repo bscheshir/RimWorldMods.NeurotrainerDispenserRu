@@ -48,7 +48,7 @@ namespace NeurotrainerDispenserRu
 
                 float textX = butRect.x + 38f;
                 float textW = butRect.width - 38f;
-                Widgets.Label(new Rect(textX, butRect.y + 1f, textW, 22f), pawn.LabelShortCap);
+                OverviewHelper.DrawPawnLabel(new Rect(textX, butRect.y + 1f, textW, 22f), pawn, pawn.LabelShortCap);
 
                 GUI.color = OverviewHelper.DimText;
                 Text.Font = GameFont.Tiny;
@@ -84,7 +84,7 @@ namespace NeurotrainerDispenserRu
 
             OverviewHelper.DrawPawnPortrait(new Rect(rect.x, rect.y - 1f, 26f, 26f), p);
             string summary = (string)OverviewHelper.PsySummaryMethod.Invoke(__instance, new object[] { p });
-            Widgets.Label(new Rect(rect.x + 30f, rect.y, 276f, 26f), p.LabelShortCap + " - " + summary);
+            OverviewHelper.DrawPawnLabel(new Rect(rect.x + 30f, rect.y, 276f, 26f), p, p.LabelShortCap + " - " + summary);
 
             var trainersType = AccessTools.TypeByName("TrainerDispenser.Trainers");
             var infoMethod = AccessTools.Method(trainersType, "Info", new[] { typeof(Thing) });
