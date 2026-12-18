@@ -14,7 +14,7 @@ namespace NeurotrainerDispenserRu
         public static void Prefix(object __instance)
         {
             object dispenser = OverviewHelper.DispenserField.GetValue(__instance);
-            AutoIncludeStore.SyncToExcluded(dispenser);
+            AutoIncludeStore.CleanupAndSync(dispenser);
         }
 
         public static void Postfix(object __instance)

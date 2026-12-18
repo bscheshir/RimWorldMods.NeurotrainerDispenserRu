@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
@@ -15,6 +16,7 @@ namespace NeurotrainerDispenserRu
         private static bool paintTargetValue;
         private static readonly HashSet<int> PaintedThisStroke = new HashSet<int>();
 
+        private static readonly FieldInfo TabField = AccessTools.Field(OverviewHelper.WindowType, "tab");
         private static readonly MethodInfo SetDirtyMethod = AccessTools.Method(OverviewHelper.BuildingType, "SetDirty");
         private static readonly FieldInfo LastRefreshFrameField = AccessTools.Field(OverviewHelper.WindowType, "lastRefreshFrame");
 
@@ -40,8 +42,12 @@ namespace NeurotrainerDispenserRu
                 return true;
             }
 
-            HashSet<Pawn> included = AutoIncludeStore.GetIncluded(dispenser);
-            bool currentlyIncluded = included.Contains(p);
+            int currentTab = Convert.ToInt32(TabField?.GetValue(__instance) ?? 0);
+            HashSet<Pawn> targetSet = (currentTab == 1)
+                ? AutoIncludeStore.GetIncludedPsy(dispenser)
+                : AutoIncludeStore.GetIncludedSkills(dispenser);
+
+            bool currentlyIncluded = targetSet.Contains(p);
             Vector2 checkPos = new Vector2(r.x + (r.width - 24f) / 2f, r.y + (r.height - 24f) / 2f);
 
             if (Mouse.IsOver(r))
@@ -51,13 +57,13 @@ namespace NeurotrainerDispenserRu
                     isPainting = true;
                     paintTargetValue = !currentlyIncluded;
                     PaintedThisStroke.Clear();
-                    ApplyState(__instance, dispenserObj, included, p, paintTargetValue);
+                    ApplyState(__instance, dispenserObj, targetSet, p, paintTargetValue);
                     PaintedThisStroke.Add(p.thingIDNumber);
                     Event.current.Use();
                 }
                 else if (isPainting && Input.GetMouseButton(0) && !PaintedThisStroke.Contains(p.thingIDNumber))
                 {
-                    ApplyState(__instance, dispenserObj, included, p, paintTargetValue);
+                    ApplyState(__instance, dispenserObj, targetSet, p, paintTargetValue);
                     PaintedThisStroke.Add(p.thingIDNumber);
                     if (Event.current.type == EventType.MouseDrag)
                     {
@@ -66,31 +72,31 @@ namespace NeurotrainerDispenserRu
                 }
             }
 
-            bool drawState = included.Contains(p);
+            bool drawState = targetSet.Contains(p);
             Widgets.Checkbox(checkPos, ref drawState, 24f, false, false, null, null);
             TooltipHandler.TipRegion(r, "TD_AutoIncludeTip".Translate(p.LabelShort));
             return false;
         }
 
-        private static void ApplyState(object windowInstance, object dispenserObj, HashSet<Pawn> included, Pawn p, bool include)
+        private static void ApplyState(object windowInstance, object dispenserObj, HashSet<Pawn> targetSet, Pawn p, bool include)
         {
-            if (included.Contains(p) == include)
+            if (targetSet.Contains(p) == include)
             {
                 return;
             }
 
             if (include)
             {
-                included.Add(p);
+                targetSet.Add(p);
                 SoundDefOf.Checkbox_TurnedOn.PlayOneShotOnCamera(null);
             }
             else
             {
-                included.Remove(p);
+                targetSet.Remove(p);
                 SoundDefOf.Checkbox_TurnedOff.PlayOneShotOnCamera(null);
             }
 
-            AutoIncludeStore.SyncToExcluded(dispenserObj);
+            AutoIncludeStore.CleanupAndSync(dispenserObj);
             SetDirtyMethod?.Invoke(dispenserObj, null);
             LastRefreshFrameField?.SetValue(windowInstance, -1000);
         }

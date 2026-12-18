@@ -8,22 +8,33 @@ namespace NeurotrainerDispenserRu
 {
     internal static class AutoIncludeStore
     {
-        private static readonly Dictionary<int, HashSet<Pawn>> IncludedByDispenser = new Dictionary<int, HashSet<Pawn>>();
+        private static readonly Dictionary<int, HashSet<Pawn>> IncludedSkillsByDispenser = new Dictionary<int, HashSet<Pawn>>();
+        private static readonly Dictionary<int, HashSet<Pawn>> IncludedPsyByDispenser = new Dictionary<int, HashSet<Pawn>>();
 
         private static readonly Type TrainersType = AccessTools.TypeByName("TrainerDispenser.Trainers");
         private static readonly MethodInfo ColonistsMethod = AccessTools.Method(TrainersType, "Colonists", new[] { typeof(Map) });
         private static readonly FieldInfo ExcludedField = AccessTools.Field(OverviewHelper.BuildingType, "excluded");
 
-        public static HashSet<Pawn> GetIncluded(Thing dispenser)
+        public static HashSet<Pawn> GetIncludedSkills(Thing dispenser)
+        {
+            return GetOrCreate(IncludedSkillsByDispenser, dispenser);
+        }
+
+        public static HashSet<Pawn> GetIncludedPsy(Thing dispenser)
+        {
+            return GetOrCreate(IncludedPsyByDispenser, dispenser);
+        }
+
+        private static HashSet<Pawn> GetOrCreate(Dictionary<int, HashSet<Pawn>> map, Thing dispenser)
         {
             if (dispenser == null)
             {
                 return new HashSet<Pawn>();
             }
-            if (!IncludedByDispenser.TryGetValue(dispenser.thingIDNumber, out HashSet<Pawn> set))
+            if (!map.TryGetValue(dispenser.thingIDNumber, out HashSet<Pawn> set))
             {
                 set = new HashSet<Pawn>();
-                IncludedByDispenser[dispenser.thingIDNumber] = set;
+                map[dispenser.thingIDNumber] = set;
             }
             return set;
         }
@@ -32,7 +43,8 @@ namespace NeurotrainerDispenserRu
         {
             if (dispenser != null)
             {
-                IncludedByDispenser.Remove(dispenser.thingIDNumber);
+                IncludedSkillsByDispenser.Remove(dispenser.thingIDNumber);
+                IncludedPsyByDispenser.Remove(dispenser.thingIDNumber);
             }
         }
 
@@ -49,17 +61,19 @@ namespace NeurotrainerDispenserRu
             {
                 return;
             }
-            HashSet<Pawn> included = GetIncluded(dispenser);
+            HashSet<Pawn> skills = GetIncludedSkills(dispenser);
+            HashSet<Pawn> psy = GetIncludedPsy(dispenser);
             foreach (Pawn p in current)
             {
                 if (p != null && (excluded == null || !excluded.Contains(p)))
                 {
-                    included.Add(p);
+                    skills.Add(p);
+                    psy.Add(p);
                 }
             }
         }
 
-        public static void SyncToExcluded(object dispenserObj)
+        public static void CleanupAndSync(object dispenserObj)
         {
             var dispenser = dispenserObj as Thing;
             if (dispenser == null || !dispenser.Spawned || ColonistsMethod == null)
@@ -73,12 +87,15 @@ namespace NeurotrainerDispenserRu
                 return;
             }
 
-            HashSet<Pawn> included = GetIncluded(dispenser);
-            included.RemoveWhere(p => p == null || p.Dead || p.Destroyed);
+            HashSet<Pawn> skills = GetIncludedSkills(dispenser);
+            HashSet<Pawn> psy = GetIncludedPsy(dispenser);
+            skills.RemoveWhere(p => p == null || p.Dead || p.Destroyed);
+            psy.RemoveWhere(p => p == null || p.Dead || p.Destroyed);
+
             excluded.Clear();
             foreach (Pawn p in current)
             {
-                if (p != null && !included.Contains(p))
+                if (p != null && !skills.Contains(p) && !psy.Contains(p))
                 {
                     excluded.Add(p);
                 }
