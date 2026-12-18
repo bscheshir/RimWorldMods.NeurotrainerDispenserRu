@@ -25,6 +25,7 @@ namespace NeurotrainerDispenserRu
         public static readonly FieldInfo DispenserField = AccessTools.Field(WindowType, "dispenser");
         public static readonly FieldInfo AutoSkillsField = AccessTools.Field(BuildingType, "autoSkills");
         public static readonly PropertyInfo StoredProp = AccessTools.Property(BuildingType, "Stored");
+        public static readonly MethodInfo CanPawnUseMethod = AccessTools.Method(BuildingType, "CanPawnUse", new[] { typeof(Pawn), typeof(Thing) });
 
         public static readonly FieldInfo PawnsField = AccessTools.Field(WindowType, "pawns");
         public static readonly FieldInfo SelectedField = AccessTools.Field(WindowType, "selected");
