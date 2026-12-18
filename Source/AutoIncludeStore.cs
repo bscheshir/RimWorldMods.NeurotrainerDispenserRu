@@ -95,7 +95,7 @@ namespace NeurotrainerDispenserRu
             excluded.Clear();
             foreach (Pawn p in current)
             {
-                if (p != null && !skills.Contains(p) && !psy.Contains(p))
+                if (p != null && !skills.Contains(p))
                 {
                     excluded.Add(p);
                 }
