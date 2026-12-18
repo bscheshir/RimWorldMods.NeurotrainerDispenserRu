@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+	<TDRU_QueueHint>Left-click to add to queue, right-click to remove from queue.</TDRU_QueueHint>
+	<TDRU_QueueItemInfo>Queued: #{0} (scheduled uses: {1})</TDRU_QueueItemInfo>
+	<TDRU_QueueNoStock>Not enough free trainers in stock for queue.</TDRU_QueueNoStock>
+	<TDRU_QueueMaxed>Already at maximum level or queued up to cap.</TDRU_QueueMaxed>
+	<TDRU_InspectQueue>Manual queue: {0} ({1})</TDRU_InspectQueue>
+
+</LanguageData>

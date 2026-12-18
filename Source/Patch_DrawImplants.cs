@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Reflection;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
@@ -11,10 +12,11 @@ namespace NeurotrainerDispenserRu
     [HarmonyPatch]
     public static class Patch_DrawImplants
     {
-        public static System.Reflection.MethodBase TargetMethod() => AccessTools.Method(OverviewHelper.WindowType, "DrawImplantGrid");
+        public static MethodBase TargetMethod() => AccessTools.Method(OverviewHelper.WindowType, "DrawImplantGrid");
 
         public static bool Prefix(object __instance, Rect rect, object columns)
         {
+            var dispenser = (Thing)OverviewHelper.DispenserField.GetValue(__instance);
             var cols = (IList)columns;
             var pawns = (List<Pawn>)OverviewHelper.PawnsField.GetValue(__instance);
             var selectedImplant = OverviewHelper.SelectedImplantField.GetValue(__instance);
@@ -88,7 +90,7 @@ namespace NeurotrainerDispenserRu
 
                 for (int k = 0; k < cols.Count; k++)
                 {
-                    OverviewHelper.DrawImplantCellMethod.Invoke(__instance, new object[] { new Rect(nameWidth + k * colWidth, rowRect.y, colWidth, rowHeight), pawn, cols[k] });
+                    Patch_DrawImplantCell.Draw(__instance, dispenser, new Rect(nameWidth + k * colWidth, rowRect.y, colWidth, rowHeight), pawn, cols[k], selectedImplant);
                 }
             }
 

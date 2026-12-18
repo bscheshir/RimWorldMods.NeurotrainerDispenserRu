@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+	<TDRU_QueueHint>Для постановки в очередь нажмите левую клавишу мыши, для удаления из очереди — правую.</TDRU_QueueHint>
+	<TDRU_QueueItemInfo>В очереди: #{0} (запланировано использований: {1})</TDRU_QueueItemInfo>
+	<TDRU_QueueNoStock>На складе недостаточно свободных тренеров для очереди.</TDRU_QueueNoStock>
+	<TDRU_QueueMaxed>Уже достигнут предел или запланировано до максимума.</TDRU_QueueMaxed>
+	<TDRU_InspectQueue>Ручная очередь: {0} ({1})</TDRU_InspectQueue>
+
+</LanguageData>

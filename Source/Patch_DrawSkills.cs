@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
@@ -10,28 +11,31 @@ namespace NeurotrainerDispenserRu
     [HarmonyPatch]
     public static class Patch_DrawSkills
     {
-        public static System.Reflection.MethodBase TargetMethod() => AccessTools.Method(OverviewHelper.WindowType, "DrawSkills");
+        public static MethodBase TargetMethod() => AccessTools.Method(OverviewHelper.WindowType, "DrawSkills");
 
         public static bool Prefix(object __instance, Rect rect)
         {
-            var dispenser = OverviewHelper.DispenserField.GetValue(__instance);
+            var dispenserObj = OverviewHelper.DispenserField.GetValue(__instance);
+            var dispenser = (Thing)dispenserObj;
             var pawns = (List<Pawn>)OverviewHelper.PawnsField.GetValue(__instance);
             var skillStock = (Dictionary<SkillDef, List<Thing>>)OverviewHelper.SkillStockField.GetValue(__instance);
             var skillTarget = (Dictionary<SkillDef, Pawn>)OverviewHelper.SkillTargetField.GetValue(__instance);
             var scroll = (Vector2)OverviewHelper.ScrollField.GetValue(__instance);
 
+            ManualQueueManager.UpdateSkillStockCache(dispenser, skillStock);
+
             float nameWidth = OverviewHelper.ExpandedNameWidth;
             float autoWidth = OverviewHelper.AutoColWidth;
             float rowHeight = OverviewHelper.RowHeight;
 
-            bool autoSkills = (bool)OverviewHelper.AutoSkillsField.GetValue(dispenser);
-            object[] toggleArgs = { new Rect(rect.x, rect.y, 360f, 24f), "TD_AutoSkills".Translate().Resolve(), autoSkills };
+            bool autoSkills = (bool)OverviewHelper.AutoSkillsField.GetValue(dispenserObj);
+            object[] toggleArgs = { new Rect(rect.x, rect.y, 255f, 24f), "TD_AutoSkills".Translate().Resolve(), autoSkills };
             OverviewHelper.AutoToggleLineMethod.Invoke(__instance, toggleArgs);
-            OverviewHelper.AutoSkillsField.SetValue(dispenser, (bool)toggleArgs[2]);
+            OverviewHelper.AutoSkillsField.SetValue(dispenserObj, (bool)toggleArgs[2]);
 
             GUI.color = OverviewHelper.DimText;
             Text.Font = GameFont.Tiny;
-            Widgets.Label(new Rect(rect.x + 380f, rect.y + 2f, rect.width - 380f, 24f), "TD_SkillsHint".Translate());
+            Widgets.Label(new Rect(rect.x + 265f, rect.y + 2f, rect.width - 265f, 24f), "TD_SkillsHint".Translate());
             Text.Font = GameFont.Small;
             GUI.color = Color.white;
 
@@ -97,7 +101,7 @@ namespace NeurotrainerDispenserRu
 
                 for (int k = 0; k < skills.Count; k++)
                 {
-                    OverviewHelper.DrawSkillCellMethod.Invoke(__instance, new object[] { new Rect(nameWidth + autoWidth + k * colWidth, rowRect.y, colWidth, rowHeight), pawn, skills[k] });
+                    Patch_DrawSkillCell.Draw(__instance, dispenser, new Rect(nameWidth + autoWidth + k * colWidth, rowRect.y, colWidth, rowHeight), pawn, skills[k], skillStock, skillTarget);
                 }
             }
 
