@@ -20,9 +20,23 @@ namespace NeurotrainerDispenserRu
             }
             List<QueueEntry> list = ManualQueueManager.GetQueue(dispenser);
             Scribe_Collections.Look(ref list, "tdruManualQueue", LookMode.Deep);
-            if (Scribe.mode == LoadSaveMode.PostLoadInit && list != null)
+
+            HashSet<Pawn> included = AutoIncludeStore.GetIncluded(dispenser);
+            bool hasWhiteList = included.Count > 0;
+            Scribe_Values.Look(ref hasWhiteList, "tdruHasWhiteList", false);
+            Scribe_Collections.Look(ref included, "tdruIncludedPawns", LookMode.Reference);
+
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
-                ManualQueueValidator.Cleanup(dispenser, list);
+                if (list != null)
+                {
+                    ManualQueueValidator.Cleanup(dispenser, list);
+                }
+                if (!hasWhiteList)
+                {
+                    AutoIncludeStore.MigrateFromLegacyExcluded(__instance);
+                }
+                AutoIncludeStore.SyncToExcluded(__instance);
             }
         }
     }
@@ -34,6 +48,7 @@ namespace NeurotrainerDispenserRu
 
         public static bool Prefix(object __instance)
         {
+            AutoIncludeStore.SyncToExcluded(__instance);
             var dispenser = __instance as Thing;
             if (dispenser != null && ManualQueueManager.HasPending(dispenser))
             {
@@ -75,7 +90,9 @@ namespace NeurotrainerDispenserRu
 
         public static void Prefix(object __instance)
         {
-            ManualQueueManager.RemoveDispenser(__instance as Thing);
+            var dispenser = __instance as Thing;
+            ManualQueueManager.RemoveDispenser(dispenser);
+            AutoIncludeStore.RemoveDispenser(dispenser);
         }
     }
 

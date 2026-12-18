@@ -11,6 +11,12 @@ namespace NeurotrainerDispenserRu
     {
         public static MethodBase TargetMethod() => AccessTools.Method(OverviewHelper.WindowType, "Refresh");
 
+        public static void Prefix(object __instance)
+        {
+            object dispenser = OverviewHelper.DispenserField.GetValue(__instance);
+            AutoIncludeStore.SyncToExcluded(dispenser);
+        }
+
         public static void Postfix(object __instance)
         {
             var pawns = (List<Pawn>)OverviewHelper.PawnsField.GetValue(__instance);
@@ -24,4 +30,3 @@ namespace NeurotrainerDispenserRu
         }
     }
 }
-
